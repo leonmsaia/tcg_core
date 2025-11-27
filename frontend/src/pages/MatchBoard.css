@@ -1,0 +1,314 @@
+.match-board {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: 
+    radial-gradient(circle at 50% 50%, rgba(26, 39, 68, 0.8) 0%, transparent 70%),
+    var(--bg-primary);
+  position: relative;
+}
+
+/* Loading and Error states */
+.match-loading,
+.match-error {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  gap: var(--spacing-md);
+}
+
+.match-error h2 {
+  color: var(--accent-red);
+}
+
+/* Game Over Overlay */
+.game-over-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.85);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+  animation: fadeIn 0.5s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.game-over-content {
+  text-align: center;
+  padding: var(--spacing-xl);
+}
+
+.game-over-content h1 {
+  font-size: 4rem;
+  margin-bottom: var(--spacing-md);
+}
+
+.game-over-content h1.victory {
+  color: var(--gold);
+  text-shadow: 0 0 30px rgba(212, 175, 55, 0.5);
+}
+
+.game-over-content h1.defeat {
+  color: var(--accent-red);
+}
+
+.game-over-content p {
+  font-size: 1.25rem;
+  color: var(--text-secondary);
+  margin-bottom: var(--spacing-xl);
+}
+
+/* Header */
+.match-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--spacing-sm) var(--spacing-md);
+  background: var(--bg-secondary);
+  border-bottom: 1px solid var(--border-color);
+}
+
+.match-info {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-md);
+}
+
+.turn-indicator {
+  font-family: var(--font-display);
+  color: var(--text-secondary);
+}
+
+.turn-status {
+  font-family: var(--font-display);
+  font-size: 0.875rem;
+  padding: var(--spacing-xs) var(--spacing-md);
+  border-radius: 4px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.turn-status.your-turn {
+  background: rgba(39, 174, 96, 0.2);
+  color: var(--accent-green);
+  border: 1px solid var(--accent-green);
+  animation: pulse 2s infinite;
+}
+
+.turn-status.opponent-turn {
+  background: rgba(192, 57, 43, 0.2);
+  color: var(--accent-red);
+  border: 1px solid var(--accent-red);
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.7; }
+}
+
+/* Action Message */
+.action-message {
+  position: fixed;
+  top: 80px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--bg-card);
+  border: 2px solid var(--gold);
+  padding: var(--spacing-sm) var(--spacing-lg);
+  border-radius: 8px;
+  font-family: var(--font-display);
+  color: var(--gold);
+  z-index: 50;
+  animation: slideDown 0.3s ease;
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateX(-50%) translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+}
+
+/* Player Areas */
+.opponent-area,
+.player-area {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: var(--spacing-sm) var(--spacing-md);
+}
+
+.opponent-area {
+  flex-direction: column;
+}
+
+.player-area {
+  flex-direction: column-reverse;
+}
+
+/* Player Info */
+.player-info {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-md);
+  padding: var(--spacing-sm) var(--spacing-md);
+  background: var(--bg-card);
+  border-radius: 8px;
+  border: 1px solid var(--border-color);
+  margin-bottom: var(--spacing-sm);
+}
+
+.player-info.self {
+  margin-bottom: 0;
+  margin-top: var(--spacing-sm);
+  border-color: var(--gold-dark);
+}
+
+.player-avatar {
+  width: 48px;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+  background: var(--bg-secondary);
+  border-radius: 50%;
+  border: 2px solid var(--border-color);
+}
+
+.player-details {
+  flex: 1;
+}
+
+.player-name {
+  font-family: var(--font-display);
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.player-stats {
+  display: flex;
+  gap: var(--spacing-md);
+  font-size: 0.875rem;
+  color: var(--text-secondary);
+  margin-top: var(--spacing-xs);
+}
+
+.life-total {
+  font-weight: 600;
+  color: var(--accent-red);
+}
+
+.gold-played {
+  color: var(--gold);
+}
+
+/* Battlefield */
+.battlefield {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-xs);
+}
+
+.opponent-battlefield {
+  justify-content: flex-end;
+}
+
+.player-battlefield {
+  justify-content: flex-start;
+}
+
+.card-row {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+  min-height: 60px;
+  padding: var(--spacing-xs) var(--spacing-sm);
+  background: rgba(26, 39, 68, 0.3);
+  border-radius: 4px;
+}
+
+.row-label {
+  font-family: var(--font-display);
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  width: 80px;
+  flex-shrink: 0;
+}
+
+.cards {
+  display: flex;
+  gap: var(--spacing-sm);
+  flex-wrap: wrap;
+  flex: 1;
+}
+
+.gold-row .row-label { color: var(--gold-color); }
+.creature-row .row-label { color: var(--creature-color); }
+
+/* Board Divider */
+.board-divider {
+  padding: var(--spacing-xs) var(--spacing-md);
+}
+
+.divider-line {
+  height: 2px;
+  background: linear-gradient(90deg, 
+    transparent 0%, 
+    var(--border-color) 20%, 
+    var(--gold-dark) 50%, 
+    var(--border-color) 80%, 
+    transparent 100%
+  );
+}
+
+/* Hand Area */
+.hand-area {
+  background: linear-gradient(180deg, transparent 0%, var(--bg-secondary) 30%);
+  padding: var(--spacing-sm) var(--spacing-md);
+  padding-bottom: var(--spacing-lg);
+  border-top: 1px solid var(--border-color);
+}
+
+.hand-label {
+  font-family: var(--font-display);
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  margin-bottom: var(--spacing-sm);
+}
+
+.hand {
+  display: flex;
+  gap: var(--spacing-sm);
+  overflow-x: auto;
+  padding-bottom: var(--spacing-sm);
+  justify-content: center;
+}
+
+/* Action Bar */
+.action-bar {
+  padding: var(--spacing-sm) var(--spacing-md);
+  background: var(--bg-secondary);
+  border-top: 1px solid var(--border-color);
+}
+
+.action-buttons {
+  display: flex;
+  justify-content: center;
+  gap: var(--spacing-md);
+}
+

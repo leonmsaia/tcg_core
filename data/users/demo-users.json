@@ -1,0 +1,23 @@
+{
+  "users": [
+    {
+      "name": "Demo Player",
+      "email": "demo@tcg.game",
+      "password": "password",
+      "is_demo": true
+    },
+    {
+      "name": "AI Opponent",
+      "email": "ai@tcg.game",
+      "password": "password",
+      "is_ai": true
+    },
+    {
+      "name": "Test Player",
+      "email": "test@tcg.game",
+      "password": "password",
+      "is_test": true
+    }
+  ]
+}
+

@@ -1,0 +1,96 @@
+{
+  "game": {
+    "name": "TCG Game",
+    "version": "1.0.0",
+    "description": "A simple Trading Card Game inspired by Mitos y Leyendas"
+  },
+  "rules": {
+    "starting_life": 20,
+    "starting_hand_size": 5,
+    "max_hand_size": 7,
+    "first_player_draws": false,
+    "max_gold_per_turn": 1,
+    "max_copies_per_card": 4,
+    "min_deck_size": 30,
+    "max_deck_size": 60
+  },
+  "card_types": {
+    "CREATURE": {
+      "label": "Creature",
+      "description": "Has attack and defense stats. Can attack and block.",
+      "is_permanent": true,
+      "has_stats": true
+    },
+    "INSTANT": {
+      "label": "Instant",
+      "description": "One-shot effect. Goes to graveyard after resolution.",
+      "is_permanent": false,
+      "has_stats": false
+    },
+    "ENCHANTMENT": {
+      "label": "Enchantment",
+      "description": "Permanent with ongoing effects.",
+      "is_permanent": true,
+      "has_stats": false
+    },
+    "ARTIFACT": {
+      "label": "Artifact",
+      "description": "Permanent with static or activated abilities.",
+      "is_permanent": true,
+      "has_stats": false
+    },
+    "GOLD": {
+      "label": "Gold",
+      "description": "Resource card. Provides gold for playing other cards.",
+      "is_permanent": true,
+      "has_stats": false
+    }
+  },
+  "rarities": {
+    "COMMON": {
+      "label": "Common",
+      "color": "#95a5a6",
+      "max_copies": 4
+    },
+    "UNCOMMON": {
+      "label": "Uncommon",
+      "color": "#3498db",
+      "max_copies": 4
+    },
+    "RARE": {
+      "label": "Rare",
+      "color": "#9b59b6",
+      "max_copies": 3
+    },
+    "LEGENDARY": {
+      "label": "Legendary",
+      "color": "#f39c12",
+      "max_copies": 1
+    }
+  },
+  "action_types": [
+    "PLAY_CARD",
+    "ATTACK",
+    "END_TURN",
+    "SURRENDER",
+    "DRAW_CARD",
+    "GAME_START",
+    "GAME_END"
+  ],
+  "match_statuses": [
+    "PENDING",
+    "ONGOING",
+    "FINISHED"
+  ],
+  "effect_types": [
+    "DAMAGE_PLAYER",
+    "HEAL_PLAYER",
+    "DRAW_CARDS",
+    "BUFF_ATTACK",
+    "BUFF_DEFENSE",
+    "DESTROY_CREATURE",
+    "SCRY",
+    "EXTRA_GOLD"
+  ]
+}
+

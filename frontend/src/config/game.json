@@ -1,0 +1,88 @@
+{
+  "ui": {
+    "cardSizes": {
+      "small": {
+        "width": 50,
+        "height": 70
+      },
+      "medium": {
+        "width": 80,
+        "height": 110
+      },
+      "large": {
+        "width": 120,
+        "height": 170
+      }
+    },
+    "animations": {
+      "cardPlayDuration": 300,
+      "attackDuration": 500,
+      "damageDuration": 200,
+      "turnTransitionDuration": 400
+    },
+    "polling": {
+      "matchStateInterval": 3000,
+      "actionResultDelay": 1000
+    }
+  },
+  "cardTypes": {
+    "CREATURE": {
+      "icon": "⚔️",
+      "color": "#27ae60",
+      "label": "Creature"
+    },
+    "INSTANT": {
+      "icon": "⚡",
+      "color": "#e74c3c",
+      "label": "Instant"
+    },
+    "ENCHANTMENT": {
+      "icon": "✨",
+      "color": "#9b59b6",
+      "label": "Enchantment"
+    },
+    "ARTIFACT": {
+      "icon": "🔮",
+      "color": "#7f8c8d",
+      "label": "Artifact"
+    },
+    "GOLD": {
+      "icon": "💰",
+      "color": "#f1c40f",
+      "label": "Gold"
+    }
+  },
+  "rarities": {
+    "COMMON": {
+      "color": "#95a5a6",
+      "glow": false
+    },
+    "UNCOMMON": {
+      "color": "#3498db",
+      "glow": true,
+      "glowIntensity": 0.3
+    },
+    "RARE": {
+      "color": "#9b59b6",
+      "glow": true,
+      "glowIntensity": 0.4
+    },
+    "LEGENDARY": {
+      "color": "#f39c12",
+      "glow": true,
+      "glowIntensity": 0.5,
+      "animated": true
+    }
+  },
+  "messages": {
+    "yourTurn": "Your Turn",
+    "opponentTurn": "Opponent's Turn",
+    "victory": "Victory!",
+    "defeat": "Defeat",
+    "noGold": "Not enough Gold",
+    "goldUsed": "Already played Gold this turn",
+    "notYourTurn": "It's not your turn",
+    "matchEnded": "Match has ended"
+  }
+}
+

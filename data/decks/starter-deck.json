@@ -1,0 +1,74 @@
+{
+  "deck_info": {
+    "name": "Starter Deck",
+    "description": "A balanced deck for new players",
+    "total_cards": 30
+  },
+  "cards": [
+    {
+      "slug": "gold-coin",
+      "quantity": 4
+    },
+    {
+      "slug": "gold-nugget",
+      "quantity": 3
+    },
+    {
+      "slug": "gold-bar",
+      "quantity": 3
+    },
+    {
+      "slug": "goblin-scout",
+      "quantity": 2
+    },
+    {
+      "slug": "forest-sprite",
+      "quantity": 2
+    },
+    {
+      "slug": "elven-archer",
+      "quantity": 2
+    },
+    {
+      "slug": "stone-golem",
+      "quantity": 2
+    },
+    {
+      "slug": "knight-of-the-realm",
+      "quantity": 2
+    },
+    {
+      "slug": "shadow-assassin",
+      "quantity": 1
+    },
+    {
+      "slug": "fire-drake",
+      "quantity": 1
+    },
+    {
+      "slug": "ancient-treant",
+      "quantity": 1
+    },
+    {
+      "slug": "lightning-bolt",
+      "quantity": 2
+    },
+    {
+      "slug": "healing-touch",
+      "quantity": 2
+    },
+    {
+      "slug": "arcane-insight",
+      "quantity": 1
+    },
+    {
+      "slug": "shield-of-faith",
+      "quantity": 1
+    },
+    {
+      "slug": "crystal-orb",
+      "quantity": 1
+    }
+  ]
+}
+

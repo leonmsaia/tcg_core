@@ -1,0 +1,76 @@
+version: '3.8'
+
+services:
+  # PHP-FPM Backend
+  backend:
+    build:
+      context: ./docker/php
+      dockerfile: Dockerfile
+    container_name: tcg_backend
+    restart: unless-stopped
+    working_dir: /var/www/html
+    volumes:
+      - ./backend:/var/www/html
+    networks:
+      - tcg-net
+    depends_on:
+      - db
+
+  # Nginx Web Server
+  nginx:
+    build:
+      context: ./docker/nginx
+      dockerfile: Dockerfile
+    container_name: tcg_nginx
+    restart: unless-stopped
+    ports:
+      - "8080:80"
+    volumes:
+      - ./backend:/var/www/html
+    networks:
+      - tcg-net
+    depends_on:
+      - backend
+
+  # React Frontend Dev Server
+  frontend:
+    image: node:20-alpine
+    container_name: tcg_frontend
+    restart: unless-stopped
+    working_dir: /app
+    ports:
+      - "5173:5173"
+    volumes:
+      - ./frontend:/app
+      - frontend_node_modules:/app/node_modules
+    networks:
+      - tcg-net
+    command: sh -c "npm install && npm run dev -- --host 0.0.0.0"
+
+  # MySQL Database
+  db:
+    image: mysql:8.0
+    container_name: tcg_db
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: rootpassword
+      MYSQL_DATABASE: tcg
+      MYSQL_USER: tcg_user
+      MYSQL_PASSWORD: tcg_password
+    ports:
+      - "3306:3306"
+    volumes:
+      - tcg_db_data:/var/lib/mysql
+      - ./docker/mysql/my.cnf:/etc/mysql/conf.d/custom.cnf:ro
+      - ./docker/mysql/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+    networks:
+      - tcg-net
+
+networks:
+  tcg-net:
+    driver: bridge
+
+volumes:
+  tcg_db_data:
+  frontend_node_modules:
+

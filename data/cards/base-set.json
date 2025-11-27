@@ -1,0 +1,260 @@
+{
+  "set_info": {
+    "name": "Base Set",
+    "code": "BASE",
+    "release_date": "2024-01-01",
+    "total_cards": 20
+  },
+  "cards": [
+    {
+      "slug": "gold-coin",
+      "name": "Gold Coin",
+      "card_type": "GOLD",
+      "description": "A single gold coin. The basic currency of the realm.",
+      "cost": 0,
+      "rarity": "COMMON",
+      "set": "BASE"
+    },
+    {
+      "slug": "gold-nugget",
+      "name": "Gold Nugget",
+      "card_type": "GOLD",
+      "description": "A raw gold nugget, fresh from the mines.",
+      "cost": 0,
+      "rarity": "COMMON",
+      "set": "BASE"
+    },
+    {
+      "slug": "gold-bar",
+      "name": "Gold Bar",
+      "card_type": "GOLD",
+      "description": "A refined gold bar, symbol of wealth.",
+      "cost": 0,
+      "rarity": "COMMON",
+      "set": "BASE"
+    },
+    {
+      "slug": "goblin-scout",
+      "name": "Goblin Scout",
+      "card_type": "CREATURE",
+      "description": "A sneaky goblin that lurks in the shadows.",
+      "cost": 1,
+      "attack": 1,
+      "defense": 1,
+      "rarity": "COMMON",
+      "set": "BASE"
+    },
+    {
+      "slug": "forest-sprite",
+      "name": "Forest Sprite",
+      "card_type": "CREATURE",
+      "description": "A tiny magical creature of the woods.",
+      "cost": 1,
+      "attack": 2,
+      "defense": 1,
+      "rarity": "COMMON",
+      "set": "BASE"
+    },
+    {
+      "slug": "elven-archer",
+      "name": "Elven Archer",
+      "card_type": "CREATURE",
+      "description": "A skilled marksman from the ancient forests.",
+      "cost": 2,
+      "attack": 2,
+      "defense": 2,
+      "rarity": "COMMON",
+      "set": "BASE"
+    },
+    {
+      "slug": "stone-golem",
+      "name": "Stone Golem",
+      "card_type": "CREATURE",
+      "description": "A construct of animated stone, slow but sturdy.",
+      "cost": 2,
+      "attack": 1,
+      "defense": 4,
+      "rarity": "UNCOMMON",
+      "set": "BASE"
+    },
+    {
+      "slug": "knight-of-the-realm",
+      "name": "Knight of the Realm",
+      "card_type": "CREATURE",
+      "description": "A valiant knight sworn to protect the kingdom.",
+      "cost": 3,
+      "attack": 3,
+      "defense": 3,
+      "rarity": "UNCOMMON",
+      "set": "BASE"
+    },
+    {
+      "slug": "shadow-assassin",
+      "name": "Shadow Assassin",
+      "card_type": "CREATURE",
+      "description": "Strikes from the darkness with deadly precision.",
+      "cost": 3,
+      "attack": 4,
+      "defense": 2,
+      "rarity": "RARE",
+      "set": "BASE"
+    },
+    {
+      "slug": "fire-drake",
+      "name": "Fire Drake",
+      "card_type": "CREATURE",
+      "description": "A young dragon with a fiery temper.",
+      "cost": 4,
+      "attack": 4,
+      "defense": 4,
+      "rarity": "RARE",
+      "set": "BASE"
+    },
+    {
+      "slug": "ancient-treant",
+      "name": "Ancient Treant",
+      "card_type": "CREATURE",
+      "description": "A living tree that has witnessed centuries pass.",
+      "cost": 4,
+      "attack": 3,
+      "defense": 6,
+      "rarity": "RARE",
+      "set": "BASE"
+    },
+    {
+      "slug": "dragon-lord",
+      "name": "Dragon Lord",
+      "card_type": "CREATURE",
+      "description": "The mightiest of all dragons, ruler of the skies.",
+      "cost": 5,
+      "attack": 6,
+      "defense": 5,
+      "rarity": "LEGENDARY",
+      "set": "BASE"
+    },
+    {
+      "slug": "lightning-bolt",
+      "name": "Lightning Bolt",
+      "card_type": "INSTANT",
+      "description": "Deal 3 damage to target player.",
+      "cost": 1,
+      "rarity": "COMMON",
+      "set": "BASE",
+      "metadata": {
+        "effect": {
+          "type": "DAMAGE_PLAYER",
+          "amount": 3
+        }
+      }
+    },
+    {
+      "slug": "healing-touch",
+      "name": "Healing Touch",
+      "card_type": "INSTANT",
+      "description": "Restore 4 life to yourself.",
+      "cost": 2,
+      "rarity": "COMMON",
+      "set": "BASE",
+      "metadata": {
+        "effect": {
+          "type": "HEAL_PLAYER",
+          "amount": 4
+        }
+      }
+    },
+    {
+      "slug": "arcane-insight",
+      "name": "Arcane Insight",
+      "card_type": "INSTANT",
+      "description": "Draw 2 cards.",
+      "cost": 2,
+      "rarity": "UNCOMMON",
+      "set": "BASE",
+      "metadata": {
+        "effect": {
+          "type": "DRAW_CARDS",
+          "amount": 2
+        }
+      }
+    },
+    {
+      "slug": "fireball",
+      "name": "Fireball",
+      "card_type": "INSTANT",
+      "description": "Deal 5 damage to target player.",
+      "cost": 3,
+      "rarity": "RARE",
+      "set": "BASE",
+      "metadata": {
+        "effect": {
+          "type": "DAMAGE_PLAYER",
+          "amount": 5
+        }
+      }
+    },
+    {
+      "slug": "shield-of-faith",
+      "name": "Shield of Faith",
+      "card_type": "ENCHANTMENT",
+      "description": "Your creatures gain +0/+1 defense.",
+      "cost": 2,
+      "rarity": "UNCOMMON",
+      "set": "BASE",
+      "metadata": {
+        "effect": {
+          "type": "BUFF_DEFENSE",
+          "amount": 1,
+          "target": "ALL_FRIENDLY_CREATURES"
+        }
+      }
+    },
+    {
+      "slug": "war-banner",
+      "name": "War Banner",
+      "card_type": "ENCHANTMENT",
+      "description": "Your creatures gain +1/+0 attack.",
+      "cost": 3,
+      "rarity": "RARE",
+      "set": "BASE",
+      "metadata": {
+        "effect": {
+          "type": "BUFF_ATTACK",
+          "amount": 1,
+          "target": "ALL_FRIENDLY_CREATURES"
+        }
+      }
+    },
+    {
+      "slug": "crystal-orb",
+      "name": "Crystal Orb",
+      "card_type": "ARTIFACT",
+      "description": "At the start of your turn, look at the top card of your deck.",
+      "cost": 1,
+      "rarity": "UNCOMMON",
+      "set": "BASE",
+      "metadata": {
+        "effect": {
+          "type": "SCRY",
+          "amount": 1,
+          "trigger": "START_OF_TURN"
+        }
+      }
+    },
+    {
+      "slug": "mana-crystal",
+      "name": "Mana Crystal",
+      "card_type": "ARTIFACT",
+      "description": "Counts as an additional Gold resource.",
+      "cost": 2,
+      "rarity": "RARE",
+      "set": "BASE",
+      "metadata": {
+        "effect": {
+          "type": "EXTRA_GOLD",
+          "amount": 1
+        }
+      }
+    }
+  ]
+}
+

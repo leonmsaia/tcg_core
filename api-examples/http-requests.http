@@ -1,0 +1,161 @@
+# TCG Game API - HTTP Request Examples
+# Use with VS Code REST Client extension or similar tools
+
+@baseUrl = http://localhost:8080/api
+@token = YOUR_TOKEN_HERE
+
+### ==================== AUTH ====================
+
+### Register a new user
+POST {{baseUrl}}/register
+Content-Type: application/json
+
+{
+  "name": "New Player",
+  "email": "new@player.com",
+  "password": "password",
+  "password_confirmation": "password"
+}
+
+### Login with demo user
+POST {{baseUrl}}/login
+Content-Type: application/json
+
+{
+  "email": "demo@tcg.game",
+  "password": "password"
+}
+
+### Get current user
+GET {{baseUrl}}/me
+Authorization: Bearer {{token}}
+
+### Logout
+POST {{baseUrl}}/logout
+Authorization: Bearer {{token}}
+
+### ==================== CARDS ====================
+
+### List all cards (public)
+GET {{baseUrl}}/cards
+
+### List creatures only
+GET {{baseUrl}}/cards?card_type=CREATURE
+
+### List gold cards
+GET {{baseUrl}}/cards?card_type=GOLD
+
+### Get single card
+GET {{baseUrl}}/cards/1
+
+### ==================== DECKS ====================
+
+### List my decks
+GET {{baseUrl}}/decks
+Authorization: Bearer {{token}}
+
+### Create a new deck
+POST {{baseUrl}}/decks
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "name": "My Custom Deck",
+  "cards": [
+    {"card_id": 1, "quantity": 4},
+    {"card_id": 2, "quantity": 3},
+    {"card_id": 4, "quantity": 2}
+  ]
+}
+
+### Get a specific deck
+GET {{baseUrl}}/decks/1
+Authorization: Bearer {{token}}
+
+### Update a deck
+PUT {{baseUrl}}/decks/1
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "name": "Updated Deck Name"
+}
+
+### Activate a deck
+POST {{baseUrl}}/decks/1/activate
+Authorization: Bearer {{token}}
+
+### Delete a deck
+DELETE {{baseUrl}}/decks/1
+Authorization: Bearer {{token}}
+
+### ==================== MATCHES ====================
+
+### List my matches
+GET {{baseUrl}}/matches
+Authorization: Bearer {{token}}
+
+### Create a new match (vs AI)
+POST {{baseUrl}}/matches
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{}
+
+### Create a match vs specific opponent
+POST {{baseUrl}}/matches
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "opponent_id": 2
+}
+
+### Get match state
+GET {{baseUrl}}/matches/1
+Authorization: Bearer {{token}}
+
+### ==================== GAME ACTIONS ====================
+
+### Play a card from hand (index 0)
+POST {{baseUrl}}/matches/1/actions
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "action_type": "PLAY_CARD",
+  "payload": {
+    "hand_index": 0
+  }
+}
+
+### Attack with creatures
+POST {{baseUrl}}/matches/1/actions
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "action_type": "ATTACK",
+  "payload": {
+    "attacker_ids": ["card_abc123", "card_def456"]
+  }
+}
+
+### End turn
+POST {{baseUrl}}/matches/1/actions
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "action_type": "END_TURN"
+}
+
+### Surrender
+POST {{baseUrl}}/matches/1/actions
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "action_type": "SURRENDER"
+}
+
